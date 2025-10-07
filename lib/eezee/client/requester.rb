@@ -76,7 +76,11 @@ module Eezee
       end
 
       def build_faraday_client(request)
-        Faraday.new(request.uri) do |config|
+        @faraday_clients ||= {}
+        uri = request.uri.to_s
+
+        @faraday_clients[uri] ||= Faraday.new(uri) do |config|
+          puts 'chamou aqui'
           faraday_client_options!(config, request)
         end
       end
